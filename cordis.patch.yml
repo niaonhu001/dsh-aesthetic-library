@@ -1,0 +1,19 @@
+# dsh-aesthetic-library bundle patch：把美学库宿主插件挂进 profile。
+#
+# 安装（本地目录）：
+#   plugin_manager install_bundle target=<本目录绝对路径>
+# 装完在「设置 → 插件」里可单独开关；左侧栏出现「美学库」入口。
+#
+# 全部字段都可省略；下面写出默认值方便对照。
+# dataDir 为 null 时使用 <DSH_HOME>/aesthetic-library。
+- insert:
+    - id: aesthetic-library
+      name: dsh-aesthetic-library
+      config:
+        dataDir: null
+        # 单张预览图的最大字节数（1 KiB–50 MiB）。
+        maxPreviewBytes: 5242880
+        # 工具返回预览图时单次最多附带几张（0–16，0 表示只返回路径）。
+        maxToolImages: 4
+        # 读取 GitHub token 的环境变量 / 凭据名（私有仓库与 API 限流）。
+        githubTokenEnv: GITHUB_TOKEN
