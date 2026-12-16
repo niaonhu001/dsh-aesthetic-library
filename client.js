@@ -104,8 +104,10 @@ window.__ModuleLoader__.load({
       githubReq: '请填写 GitHub 仓库地址',
       sideTitle: '美学库引用',
       sideTabTitle: '美学库',
-      sideHint: '点选资产，以引用形式加入输入框',
       sideSearch: '搜索资产…',
+      sideTagFilter: '按标签筛选',
+      sideTagClear: '清除',
+      sideTagNoMatch: '没有同时包含这些标签的资产',
       sideLoading: '读取中…',
       sideEmpty: '没有匹配的资产',
       sideRefresh: '刷新',
@@ -201,8 +203,10 @@ window.__ModuleLoader__.load({
       githubReq: 'Enter a GitHub repository',
       sideTitle: 'Aesthetic Library — Reference',
       sideTabTitle: 'Aesthetic Library',
-      sideHint: 'Click an asset to add a reference to the composer',
       sideSearch: 'Search assets…',
+      sideTagFilter: 'Filter by tags',
+      sideTagClear: 'Clear',
+      sideTagNoMatch: 'No assets contain all selected tags',
       sideLoading: 'Loading…',
       sideEmpty: 'No matching assets',
       sideRefresh: 'Refresh',
@@ -274,12 +278,12 @@ window.__ModuleLoader__.load({
       '.al-github{min-width:0;min-height:0;overflow:auto;padding:18px 22px 30px;display:flex;flex-direction:column;gap:14px}',
       '.al-githubhead{display:flex;align-items:center;gap:10px}',
       '.al-githubhead h2{flex:1;min-width:0;margin:0;font-size:15px;font-weight:650}',
-      '.al-githubcard{max-width:760px;width:100%;padding:16px;border:1px solid var(--al-line);border-radius:14px;background:var(--al-surface);display:flex;flex-direction:column;gap:12px}',
+      '.al-githubcard{width:100%;padding:16px;border:1px solid var(--al-line);border-radius:14px;background:var(--al-surface);display:flex;flex-direction:column;gap:12px}',
       '.al-githubrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}',
       '.al-check{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;cursor:pointer}',
       '.al-check input{width:14px;height:14px;accent-color:var(--al-accent)}',
       '.al-githubactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
-      '.al-githubresult{max-width:760px;width:100%;padding:14px 16px;border:1px solid var(--al-line);border-radius:14px;background:var(--al-surface);display:flex;flex-direction:column;gap:8px}',
+      '.al-githubresult{width:100%;padding:14px 16px;border:1px solid var(--al-line);border-radius:14px;background:var(--al-surface);display:flex;flex-direction:column;gap:8px}',
       '.al-githubsrc{font-size:11.5px;color:var(--al-muted);line-height:1.55;overflow-wrap:anywhere}',
       '.al-githublist{margin:0;padding-left:18px;font-size:11.5px;line-height:1.6;color:var(--al-muted);overflow-wrap:anywhere}',
       '.al-empty-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}',
@@ -841,7 +845,6 @@ window.__ModuleLoader__.load({
       '.alr-root button,.alr-root input{font:inherit;color:inherit}',
       '.alr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}',
       '.alr-title{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-      '.alr-hint{font-size:11px;color:var(--alr-muted);line-height:1.5}',
       '.alr-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border:1px solid var(--alr-line);border-radius:9px;background:var(--alr-surface)}',
       '.alr-tab{appearance:none;border:0;border-radius:6px;background:transparent;padding:5px 2px;font-size:11px;color:var(--alr-muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.alr-tab:hover{color:var(--alr-text)}',
@@ -859,9 +862,14 @@ window.__ModuleLoader__.load({
       '.alr-card:disabled{opacity:.55;cursor:default}',
       '.alr-card-img{display:block;width:100%;height:auto;background:var(--alr-sunken)}',
       '.alr-card-img--empty{display:grid;place-items:center;aspect-ratio:4/3;color:var(--alr-muted)}',
-      '.alr-card-body{display:flex;flex-direction:column;gap:3px;padding:8px 10px 10px}',
+      '.alr-card-body{display:flex;flex-direction:column;gap:2px;padding:7px 9px 8px}',
       '.alr-card-name{font-size:12.5px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}',
-      '.alr-card-sub{font-size:10.5px;line-height:1.45;color:var(--alr-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      '.alr-tagbar{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--alr-muted)}',
+      '.alr-tagclear{flex:0 0 auto;border:0;background:transparent;padding:0;font-size:10.5px;color:var(--alr-accent);cursor:pointer}',
+      '.alr-tags{display:flex;flex-wrap:wrap;gap:4px;max-height:88px;overflow:auto;padding-right:2px}',
+      '.alr-tag{appearance:none;border:1px solid var(--alr-line);border-radius:999px;background:transparent;padding:2px 7px;font-size:10px;line-height:1.5;color:var(--alr-muted);cursor:pointer;white-space:nowrap}',
+      '.alr-tag:hover{border-color:color-mix(in srgb,var(--alr-accent) 45%,var(--alr-line));color:var(--alr-text)}',
+      '.alr-tag.on{background:color-mix(in srgb,var(--alr-accent) 12%,transparent);border-color:color-mix(in srgb,var(--alr-accent) 45%,var(--alr-line));color:var(--alr-text);font-weight:600}',
       '.alr-empty{padding:22px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--alr-muted);font-size:12px}',
       '.alr-status{font-size:11px;line-height:1.5;padding:4px 2px 0;color:var(--alr-muted);overflow-wrap:anywhere}',
       '.alr-status.bad{color:var(--alr-danger)}',
@@ -1082,7 +1090,7 @@ window.__ModuleLoader__.load({
           ? h('div', {
             className: `al-notice al-notice--${notice.kind}`,
             role: notice.kind === 'bad' ? 'alert' : 'status',
-            style: { maxWidth: '760px' },
+            style: { width: '100%' },
           }, notice.text)
           : null,
         resultView)
@@ -1255,6 +1263,7 @@ window.__ModuleLoader__.load({
       const tt = useLibraryLocale(ctx)
       const [kind, setKind] = useState('style')
       const [query, setQuery] = useState('')
+      const [selectedTags, setSelectedTags] = useState([])
       const [assets, setAssets] = useState([])
       const [counts, setCounts] = useState({ character: 0, style: 0, theme: 0, total: 0 })
       const [loading, setLoading] = useState(true)
@@ -1347,6 +1356,25 @@ window.__ModuleLoader__.load({
         }
       }
 
+      const visibleAssets = selectedTags.length === 0
+        ? assets
+        : assets.filter(asset => selectedTags.every(tag => Array.isArray(asset.tags) && asset.tags.includes(tag)))
+      const tagCounts = new Map()
+      for (const asset of assets) {
+        for (const tag of Array.isArray(asset.tags) ? asset.tags : []) {
+          tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)
+        }
+      }
+      const tagOptions = [...new Set([
+        ...selectedTags,
+        ...assets.flatMap(asset => (Array.isArray(asset.tags) ? asset.tags : [])),
+      ])].sort((a, b) => (tagCounts.get(b) || 0) - (tagCounts.get(a) || 0) || a.localeCompare(b, 'zh-Hans-CN'))
+      const toggleTag = (tag) => {
+        setSelectedTags(current => current.includes(tag)
+          ? current.filter(item => item !== tag)
+          : [...current, tag])
+      }
+
       let listContent
       if (loading && assets.length === 0) {
         listContent = h('div', { className: 'alr-empty' }, tt('sideLoading'))
@@ -1356,9 +1384,11 @@ window.__ModuleLoader__.load({
           h('button', { type: 'button', className: 'alr-btn', onClick: () => setRefresh(value => value + 1) }, tt('retry')))
       } else if (assets.length === 0) {
         listContent = h('div', { className: 'alr-empty' }, tt('sideEmpty'))
+      } else if (visibleAssets.length === 0) {
+        listContent = h('div', { className: 'alr-empty' }, tt('sideTagNoMatch'))
       } else {
         listContent = h('div', { className: 'alr-masonry' },
-          assets.map(asset => h('button', {
+          visibleAssets.map(asset => h('button', {
             key: asset.id,
             type: 'button',
             className: 'alr-card',
@@ -1370,8 +1400,7 @@ window.__ModuleLoader__.load({
             ? h('img', { className: 'alr-card-img', src: previewUrl(asset), alt: '', loading: 'lazy', decoding: 'async' })
             : h('span', { className: 'alr-card-img alr-card-img--empty' }, icon(asset.kind, 22)),
           h('span', { className: 'alr-card-body' },
-            h('span', { className: 'alr-card-name' }, asset.name),
-            h('span', { className: 'alr-card-sub' }, asset.description !== '' ? asset.description : asset.prompt)))))
+            h('span', { className: 'alr-card-name' }, asset.name)))))
       }
 
       return h('div', { className: 'alr-root' },
@@ -1379,13 +1408,12 @@ window.__ModuleLoader__.load({
         h('div', { className: 'alr-head' },
           h('span', { className: 'alr-title' }, tt('sideTitle')),
           h('button', { type: 'button', className: 'alr-btn', disabled: loading, onClick: () => setRefresh(value => value + 1) }, tt('sideRefresh'))),
-        h('div', { className: 'alr-hint' }, tt('sideHint')),
         h('div', { className: 'alr-tabs' },
           KINDS.map(item => h('button', {
             key: item,
             type: 'button',
             className: `alr-tab${kind === item ? ' on' : ''}`,
-            onClick: () => { setKind(item); setStatus(null) },
+            onClick: () => { setKind(item); setSelectedTags([]); setStatus(null) },
           }, kindLabel(tt, item), ' ', String(counts[item] || 0)))),
         h('input', {
           className: 'alr-search',
@@ -1395,6 +1423,22 @@ window.__ModuleLoader__.load({
           'aria-label': tt('sideSearch'),
           onChange: event => setQuery(event.target.value),
         }),
+        tagOptions.length > 0
+          ? h(React.Fragment, null,
+            h('div', { className: 'alr-tagbar' },
+              h('span', null, tt('sideTagFilter')),
+              selectedTags.length > 0
+                ? h('button', { type: 'button', className: 'alr-tagclear', onClick: () => setSelectedTags([]) }, tt('sideTagClear'))
+                : null),
+            h('div', { className: 'alr-tags' },
+              tagOptions.map(tag => h('button', {
+                key: tag,
+                type: 'button',
+                className: `alr-tag${selectedTags.includes(tag) ? ' on' : ''}`,
+                'aria-pressed': selectedTags.includes(tag),
+                onClick: () => toggleTag(tag),
+              }, tag))))
+          : null,
         h('div', { className: 'alr-list' }, listContent),
         status !== null
           ? h('div', { className: `alr-status${status.kind === 'bad' ? ' bad' : ''}`, role: status.kind === 'bad' ? 'alert' : 'status' }, status.text)
