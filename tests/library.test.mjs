@@ -58,7 +58,7 @@ test('create, list, counts and get persist fields', async () => {
   const listed = await library.list()
   assert.equal(listed.length, 1)
   assert.equal(listed[0].id, created.id)
-  assert.deepEqual(await library.counts(), { character: 0, style: 1, theme: 0, total: 1 })
+  assert.deepEqual(await library.counts(), { character: 0, style: 1, theme: 0, animation: 0, total: 1 })
   assert.equal((await library.get(created.id)).prompt, sample().prompt)
   assert.equal(await library.get('missing'), null)
 })
@@ -87,7 +87,7 @@ test('list filters by kind and keyword across fields', async () => {
   assert.equal((await library.list({ query: '可爱' })).length, 1)
   assert.equal((await library.list({ kind: 'style', query: '不存在' })).length, 0)
   await rejectsWith(library.list({ kind: 'bad' }), 'INVALID_INPUT')
-  assert.deepEqual(ASSET_KINDS, ['character', 'style', 'theme'])
+  assert.deepEqual(ASSET_KINDS, ['character', 'style', 'theme', 'animation'])
 })
 
 test('update merges fields and preserves preview and timestamps order', async () => {

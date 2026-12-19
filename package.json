@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "DeepSeek Harness 的美学库：统一管理角色形象、美学风格与配色主题（预览图 + 生成提示词），并在任何设计相关任务中为模型提供美术风格指导。",
+  "description": "DeepSeek Harness 的美学库：统一管理角色形象、美学风格、配色主题与动画风格（预览图 + 生成提示词），并在任何设计相关任务中为模型提供美术风格指导。",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
@@ -43,7 +43,8 @@
     "aesthetic",
     "style-guide",
     "color-theme",
-    "character"
+    "character",
+    "animation-style"
   ],
   "license": "MIT",
   "repository": {

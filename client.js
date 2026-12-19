@@ -18,25 +18,27 @@ window.__ModuleLoader__.load({
     const API = '/dsh-aesthetic-library/api'
     const PREVIEW = '/dsh-aesthetic-library/preview/'
     const PANEL_ID = 'aesthetic-library'
-    const KINDS = ['character', 'style', 'theme']
+    const KINDS = ['character', 'style', 'theme', 'animation']
 
     const ZH = {
       title: '美学库',
-      subtitle: '角色形象 · 美学风格 · 配色主题 —— 存好预览图和生成提示词，设计任务里模型会照着用',
+      subtitle: '角色形象 · 美学风格 · 配色主题 · 动画风格 —— 存好预览图和生成提示词，设计任务里模型会照着用',
       searchPlaceholder: '搜索名称、说明、标签或提示词',
       newAsset: '新建资产',
       back: '返回列表',
       kind_character: '角色形象',
       kind_style: '美学风格',
       kind_theme: '配色主题',
+      kind_animation: '动画风格',
       loading: '正在读取美学库…',
       loadFailed: '读取失败：{error}',
       retry: '重试',
       emptyTitle: '美学库还是空的',
-      emptyBody: '先收进第一条资产：给角色形象、美学风格或配色主题各配一张预览图和一段可直接使用的生成提示词。模型在做设计相关任务前会先来这里查。',
+      emptyBody: '先收进第一条资产：给角色形象、美学风格、配色主题或动画风格各配一张预览图和一段可直接使用的生成提示词。模型在做设计相关任务前会先来这里查。',
       emptyKind_character: '角色的外貌、服饰、气质与画风提示词',
       emptyKind_style: '画面的美术风格、材质、光影与构图提示词',
       emptyKind_theme: '一套配色：主色、辅色、强调色与使用场景',
+      emptyKind_animation: '代码动画、动态图形与动效风格，预览图是可直接播放的 GIF',
       emptyCreate: '新建第一条资产',
       emptyList: '还没有资产',
       noMatch: '没有匹配的资产',
@@ -79,7 +81,7 @@ window.__ModuleLoader__.load({
       missingPreview: '缺预览图',
       githubButton: 'GitHub 同步',
       githubTitle: 'GitHub 仓库链接',
-      githubSubtitle: '从仓库里的资产清单读取角色形象、美学风格与配色主题，合并进本地美学库。',
+      githubSubtitle: '从仓库里的资产清单读取角色形象、美学风格、配色主题与动画风格，合并进本地美学库。',
       githubRepo: '仓库地址',
       githubRepoPlaceholder: 'https://github.com/owner/repo 或 owner/repo',
       githubRef: '分支 / 标签 / commit',
@@ -96,7 +98,7 @@ window.__ModuleLoader__.load({
       githubUnlinked: '已解除 GitHub 链接，本地资产保留。',
       githubLinked: '已链接：{source}',
       githubManifest: '清单：{path}',
-      githubFound: '发现 {total} 条资产（角色 {character} / 风格 {style} / 配色 {theme}），其中 {previews} 条带可用预览图。',
+      githubFound: '发现 {total} 条资产（角色 {character} / 风格 {style} / 配色 {theme} / 动画 {animation}），其中 {previews} 条带可用预览图。',
       githubSyncDone: '已同步：新增 {added} 条，更新 {updated} 条，跳过 {skipped} 条；写入预览图 {previewsSaved} 张。',
       githubSample: '部分资产',
       githubWarnings: '提示（共 {count} 条）',
@@ -116,26 +118,28 @@ window.__ModuleLoader__.load({
       sideNoEditor: '没有找到输入框，请先打开对话页面',
       sideCopied: '未能写入输入框，引用内容已复制到剪贴板',
       sideError: '引用失败：{error}',
-      sideGuideDesc: '浏览角色、风格与配色，点一下把资产引用到当前输入框',
+      sideGuideDesc: '浏览角色、风格、配色与动画，点一下把资产引用到当前输入框',
     }
 
     const EN = {
       title: 'Aesthetic Library',
-      subtitle: 'Characters · Styles · Color themes — with previews and generation prompts the model can reuse in design work',
+      subtitle: 'Characters · Styles · Color themes · Animation styles — with previews and generation prompts the model can reuse in design work',
       searchPlaceholder: 'Search name, notes, tags or prompt',
       newAsset: 'New asset',
       back: 'Back to list',
       kind_character: 'Character',
       kind_style: 'Style',
       kind_theme: 'Color theme',
+      kind_animation: 'Animation style',
       loading: 'Loading the library…',
       loadFailed: 'Failed to load: {error}',
       retry: 'Retry',
       emptyTitle: 'The library is empty',
-      emptyBody: 'Start with one asset: a character look, an aesthetic style or a color theme, each with a preview image and a ready-to-use generation prompt. The model checks this library before design-related work.',
+      emptyBody: 'Start with one asset: a character look, an aesthetic style, a color theme or an animation style, each with a preview image and a ready-to-use generation prompt. The model checks this library before design-related work.',
       emptyKind_character: 'Appearance, outfit, temperament and art-direction prompt for a character',
       emptyKind_style: 'Art style, materials, lighting and composition prompt for a look',
       emptyKind_theme: 'A palette: primary, secondary, accent and where it fits',
+      emptyKind_animation: 'Code animation, motion graphics and animated styles, previewed as playable GIFs',
       emptyCreate: 'Create the first asset',
       emptyList: 'No assets yet',
       noMatch: 'No matching assets',
@@ -178,7 +182,7 @@ window.__ModuleLoader__.load({
       missingPreview: 'Missing preview',
       githubButton: 'GitHub sync',
       githubTitle: 'Link a GitHub repository',
-      githubSubtitle: 'Read a repository manifest and merge characters, styles and color themes into the local library.',
+      githubSubtitle: 'Read a repository manifest and merge characters, styles, color themes and animation styles into the local library.',
       githubRepo: 'Repository',
       githubRepoPlaceholder: 'https://github.com/owner/repo or owner/repo',
       githubRef: 'Branch / tag / commit',
@@ -195,7 +199,7 @@ window.__ModuleLoader__.load({
       githubUnlinked: 'GitHub link removed; local assets are kept.',
       githubLinked: 'Linked: {source}',
       githubManifest: 'Manifest: {path}',
-      githubFound: 'Found {total} assets (characters {character} / styles {style} / color themes {theme}); {previews} have usable previews.',
+      githubFound: 'Found {total} assets (characters {character} / styles {style} / color themes {theme} / animations {animation}); {previews} have usable previews.',
       githubSyncDone: 'Synced: {added} added, {updated} updated, {skipped} skipped; {previewsSaved} previews saved.',
       githubSample: 'Sample assets',
       githubWarnings: 'Notes ({count})',
@@ -215,7 +219,7 @@ window.__ModuleLoader__.load({
       sideNoEditor: 'No composer found — open the conversation panel first',
       sideCopied: 'Could not write to the composer; reference copied to the clipboard',
       sideError: 'Reference failed: {error}',
-      sideGuideDesc: 'Browse characters, styles and palettes; click to reference one in the composer',
+      sideGuideDesc: 'Browse characters, styles, palettes and animations; click to reference one in the composer',
     }
 
     const CSS = [
@@ -290,7 +294,7 @@ window.__ModuleLoader__.load({
       '.al-empty{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:36px 24px;text-align:center}',
       '.al-empty h2{margin:0;font-size:16px;font-weight:650}',
       '.al-empty p{margin:0;max-width:44em;font-size:12.5px;color:var(--al-muted);line-height:1.7}',
-      '.al-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px;width:100%;margin-top:4px}',
+      '.al-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px;width:100%;margin-top:4px}',
       '.al-kind{padding:12px;border:1px solid var(--al-line);border-radius:12px;background:var(--al-surface);display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}',
       '.al-kind b{font-size:12.5px}',
       '.al-kind span{font-size:11.5px;color:var(--al-muted);line-height:1.55}',
@@ -372,6 +376,9 @@ window.__ModuleLoader__.load({
       if (kind === 'theme') {
         return h('svg', base, h('circle', { cx: 8, cy: 10, r: 4.2 }), h('circle', { cx: 15.5, cy: 13.5, r: 4.2, strokeDasharray: '2.4 2.2' }))
       }
+      if (kind === 'animation') {
+        return h('svg', base, h('rect', { x: 4, y: 5, width: 16, height: 14, rx: 3 }), h('path', { d: 'M10 9.2l5 2.8-5 2.8z' }))
+      }
       if (kind === 'plus') {
         return h('svg', base, h('path', { d: 'M12 5v14M5 12h14' }))
       }
@@ -405,7 +412,7 @@ window.__ModuleLoader__.load({
     function Panel(props) {
       const ctx = props.ctx
       const [assets, setAssets] = useState([])
-      const [counts, setCounts] = useState({ character: 0, style: 0, theme: 0, total: 0 })
+      const [counts, setCounts] = useState({ character: 0, style: 0, theme: 0, animation: 0, total: 0 })
       const [loading, setLoading] = useState(true)
       const [loadError, setLoadError] = useState('')
       const [filter, setFilter] = useState('style')
@@ -845,7 +852,7 @@ window.__ModuleLoader__.load({
       '.alr-root button,.alr-root input{font:inherit;color:inherit}',
       '.alr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}',
       '.alr-title{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-      '.alr-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border:1px solid var(--alr-line);border-radius:9px;background:var(--alr-surface)}',
+      '.alr-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;border:1px solid var(--alr-line);border-radius:9px;background:var(--alr-surface)}',
       '.alr-tab{appearance:none;border:0;border-radius:6px;background:transparent;padding:5px 2px;font-size:11px;color:var(--alr-muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.alr-tab:hover{color:var(--alr-text)}',
       '.alr-tab.on{background:var(--alr-bg);color:var(--alr-text);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}',
@@ -982,7 +989,7 @@ window.__ModuleLoader__.load({
       let resultView = null
       if (result !== null) {
         const value = result.value
-        const counts = value.counts || { character: 0, style: 0, theme: 0, total: 0 }
+        const counts = value.counts || { character: 0, style: 0, theme: 0, animation: 0, total: 0 }
         const warnings = Array.isArray(value.warnings) ? value.warnings : []
         resultView = h('div', { className: 'al-githubresult' },
           result.kind === 'sync'
@@ -992,6 +999,7 @@ window.__ModuleLoader__.load({
               character: counts.character || 0,
               style: counts.style || 0,
               theme: counts.theme || 0,
+              animation: counts.animation || 0,
               previews: typeof value.previews === 'number' ? value.previews : 0,
             })),
           h('div', { className: 'al-githubsrc' }, tt('githubManifest', { path: value.source?.manifestPath || '' })),
@@ -1265,7 +1273,7 @@ window.__ModuleLoader__.load({
       const [query, setQuery] = useState('')
       const [selectedTags, setSelectedTags] = useState([])
       const [assets, setAssets] = useState([])
-      const [counts, setCounts] = useState({ character: 0, style: 0, theme: 0, total: 0 })
+      const [counts, setCounts] = useState({ character: 0, style: 0, theme: 0, animation: 0, total: 0 })
       const [loading, setLoading] = useState(true)
       const [error, setError] = useState('')
       const [status, setStatus] = useState(null)

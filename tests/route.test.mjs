@@ -62,7 +62,7 @@ test('management API creates, lists, updates and deletes assets', async () => {
   const library = await setup()
   const empty = await api(library, { action: 'list' })
   assert.equal(empty.status, 200)
-  assert.deepEqual(empty.json, { ok: true, value: { assets: [], counts: { character: 0, style: 0, theme: 0, total: 0 } } })
+  assert.deepEqual(empty.json, { ok: true, value: { assets: [], counts: { character: 0, style: 0, theme: 0, animation: 0, total: 0 } } })
 
   const created = await api(library, {
     action: 'create',

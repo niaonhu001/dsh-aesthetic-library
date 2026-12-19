@@ -4,8 +4,8 @@ DeepSeek Harness 的美学库插件：把一个可复用的美术风格库交给
 
 ## 它做什么
 
-- **三种资产**：角色形象（`character`）、美学风格（`style`）、配色主题（`theme`）。
-- **每条资产带**：名称、说明、生成提示词、负面提示词、标签、一张预览图。
+- **四种资产**：角色形象（`character`）、美学风格（`style`）、配色主题（`theme`）、动画风格（`animation`）。
+- **每条资产带**：名称、说明、生成提示词、负面提示词、标签、一张预览图；预览支持 PNG / JPEG / WebP / GIF，动画风格可以直接用 GIF 动图。
 - **管理界面**：左侧栏「美学库」入口 → 主面板。按类别与关键词浏览，卡片以瀑布流展示；点开卡片进入详情页，编辑字段、上传/更换/移除预览图、保存或删除，详情页可返回列表。
 - **右侧栏引用**：在右侧栏的引导页点「美学库引用」打开面板；资产以卡片瀑布流展示，卡片只保留预览图与标题，可按类别、关键词以及多个标签的组合筛选；点一下就把对应资产以引用 chip 加入会话输入框（输入框里只显示资产名，提交时由 codec 展开为让模型用 `aesthetic_library` 读取完整提示词与预览图的指令；无法插入 chip 时退回紧凑引用文本或复制到剪贴板）。
 - **GitHub 仓库同步**：主面板的「GitHub 同步」可链接一个 GitHub 仓库，读取仓库里的资产清单并把资产与预览图合并进本地库。已链接的仓库会记在本地；下次可一键再同步，不依赖每次重新填地址。
@@ -27,7 +27,7 @@ plugin_manager install_bundle target=<本目录的绝对路径>
 | 参数 | 说明 |
 | --- | --- |
 | `action` | `list` 检索 / `get` 取完整内容 / `githubInspect` 检查仓库 / `githubSync` 同步仓库 |
-| `kind` | `character` / `style` / `theme`（仅 `list`） |
+| `kind` | `character` / `style` / `theme` / `animation`（仅 `list`） |
 | `query` | 按名称、说明、提示词、标签检索（仅 `list`） |
 | `limit` | `list` 最多列出多少条，默认 20，上限 50 |
 | `id` / `ids` | `get` 时指定一条或多条资产 |
@@ -111,7 +111,7 @@ plugin_manager install_bundle target=<本目录的绝对路径>
 }
 ```
 
-- `kind` 必须是 `character` / `style` / `theme`；`name` 与 `prompt` 必填，其余字段可选。
+- `kind` 必须是 `character` / `style` / `theme` / `animation`；`name` 与 `prompt` 必填，其余字段可选。
 - `tags` 支持数组或逗号分隔字符串；兼容 `negative_prompt` 写法。
 - `preview` 可为仓库相对路径（相对清单所在目录）、`https://raw.githubusercontent.com/...` 地址，或本地库导出的 `{"file":"<id>.png"}` 形式（解析到 `previews/` 下）。不支持仓库外的图片域名；预览图会被校验为 PNG / JPEG / WebP / GIF。
 - 也可以直接把本地 `<dataDir>/library.json` 与 `previews/` 放进仓库根目录，插件能按同样方式读取。

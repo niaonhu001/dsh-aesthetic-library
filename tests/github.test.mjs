@@ -129,7 +129,7 @@ test('inspectGithubRepo resolves the default branch and reports counts and warni
   assert.equal(result.source.owner, 'acme')
   assert.equal(result.source.ref, 'main')
   assert.equal(result.source.manifestPath, 'aesthetic-library.json')
-  assert.deepEqual(result.counts, { character: 1, style: 2, theme: 0, total: 3 })
+  assert.deepEqual(result.counts, { character: 1, style: 2, theme: 0, animation: 0, total: 3 })
   assert.equal(result.previews, 2)
   assert.equal(result.warningCount, 2)
   assert.ok(result.warnings.some(warning => warning.includes('同一仓库')))

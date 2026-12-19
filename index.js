@@ -38,9 +38,17 @@ const DEFAULTS = Object.freeze({
 const TOOL_LIMIT_DEFAULT = 20
 const TOOL_LIMIT_MAX = 50
 
+/** 资产类别在模型文本里的中文名。 */
+const KIND_NAMES = Object.freeze({
+  character: '角色形象',
+  style: '美学风格',
+  theme: '配色主题',
+  animation: '动画风格',
+})
+
 const SYSTEM_PROMPT_TEXT = [
   '## 美学库（aesthetic_library）',
-  '做任何设计、视觉、排版、插画、角色、配色、海报、PPT 或视频画面相关的工作前，先用 `aesthetic_library` 工具查询用户的美学库（角色形象 / 美学风格 / 配色主题）。',
+  '做任何设计、视觉、排版、插画、角色、配色、海报、PPT 或视频画面相关的工作前，先用 `aesthetic_library` 工具查询用户的美学库（角色形象 / 美学风格 / 配色主题 / 动画风格）。',
   '库里有匹配条目时，以其中的生成提示词、配色与预览图作为风格依据，在产物里落实它们，不要另起一套风格；需要预览图时用 action="get" 取。',
   '库为空或没有匹配项时如实说明，按常规完成，不要编造资产。',
 ].join('\n')
@@ -494,16 +502,16 @@ function registerGuidance(ctx) {
  * 列出资产时写给模型的文本。
  * @param {object[]} shown - 本次命中并展示的资产。
  * @param {number} matched - 命中总数。
- * @param {{character: number, style: number, theme: number, total: number}} counts - 全库统计。
+ * @param {Record<string, number>} counts - 全库统计（各 kind 与 total）。
  * @returns {string} 模型可读文本。
  */
 function renderListText(shown, matched, counts) {
   if (counts.total === 0) {
     return '美学库目前是空的。请如实告知用户可在「美学库」面板添加资产；不要编造资产或风格。'
   }
-  const kindNames = { character: '角色形象', style: '美学风格', theme: '配色主题' }
+  const kindNames = KIND_NAMES
   const lines = [
-    `美学库共 ${counts.total} 条：角色形象 ${counts.character} / 美学风格 ${counts.style} / 配色主题 ${counts.theme}。`
+    `美学库共 ${counts.total} 条：角色形象 ${counts.character} / 美学风格 ${counts.style} / 配色主题 ${counts.theme} / 动画风格 ${counts.animation}。`
       + `本次命中 ${matched} 条${matched > shown.length ? `，列出前 ${shown.length} 条` : ''}。`,
   ]
   for (const asset of shown) {
@@ -524,7 +532,7 @@ function renderListText(shown, matched, counts) {
  * @returns {string} 模型可读文本。
  */
 function renderGetText(found, previewPaths, missing) {
-  const kindNames = { character: '角色形象', style: '美学风格', theme: '配色主题' }
+  const kindNames = KIND_NAMES
   const lines = []
   for (const id of missing) lines.push(`- ${id}：不存在`)
   for (const asset of found) {
@@ -553,16 +561,16 @@ function renderGetText(found, previewPaths, missing) {
  */
 function renderGithubText(result, synced) {
   const source = result.source
-  const kindNames = { character: '角色形象', style: '美学风格', theme: '配色主题' }
+  const kindNames = KIND_NAMES
   const lines = []
   if (synced) {
     lines.push(`GitHub 仓库同步完成：${source.owner}/${source.repo}@${source.ref}（清单 ${source.manifestPath}）。`)
     lines.push(`新增 ${result.added} 条，更新 ${result.updated} 条，跳过 ${result.skipped} 条，写入预览图 ${result.previewsSaved} 张。`)
-    lines.push(`本地美学库现有 ${result.counts.total} 条：角色形象 ${result.counts.character} / 美学风格 ${result.counts.style} / 配色主题 ${result.counts.theme}。`)
+    lines.push(`本地美学库现有 ${result.counts.total} 条：角色形象 ${result.counts.character} / 美学风格 ${result.counts.style} / 配色主题 ${result.counts.theme} / 动画风格 ${result.counts.animation}。`)
   } else {
     const counts = result.counts
     lines.push(`GitHub 仓库：${source.owner}/${source.repo}@${source.ref}（清单 ${source.manifestPath}）。`)
-    lines.push(`发现 ${counts.total} 条可同步资产：角色形象 ${counts.character} / 美学风格 ${counts.style} / 配色主题 ${counts.theme}；其中 ${result.previews} 条带可用的预览图引用。`)
+    lines.push(`发现 ${counts.total} 条可同步资产：角色形象 ${counts.character} / 美学风格 ${counts.style} / 配色主题 ${counts.theme} / 动画风格 ${counts.animation}；其中 ${result.previews} 条带可用的预览图引用。`)
     if (Array.isArray(result.sample) && result.sample.length > 0) {
       lines.push(`部分资产：${result.sample.map(item => `${kindNames[item.kind] ?? item.kind}「${item.name}」`).join('、')}`)
     }
@@ -585,7 +593,7 @@ function renderGithubText(result, synced) {
 function registerTool(ctx, library, settings) {
   ctx.effect(() => ctx.tools.register({
     name: 'aesthetic_library',
-    description: '查询用户的美学库（角色形象 / 美学风格 / 配色主题），获取可复用的风格指导。'
+    description: '查询用户的美学库（角色形象 / 美学风格 / 配色主题 / 动画风格），获取可复用的风格指导。'
       + '进行任何设计相关任务前先调用：生图/绘图、UI 与网页、海报与排版、PPT、视频画面、角色设定、配色与品牌视觉。'
       + 'list：按 kind / query 检索，返回条目摘要；get：按 id 或 ids 取完整生成提示词、负面提示词、标签，并把预览图作为图片返回。'
       + 'githubInspect：读取用户指定的 GitHub 仓库清单并报告可同步的资产；githubSync：把该仓库的资产合并进本地库（repo 省略时使用已链接仓库）。'
@@ -599,7 +607,7 @@ function registerTool(ctx, library, settings) {
           enum: ['list', 'get', 'githubInspect', 'githubSync'],
           description: 'list 检索资产；get 取完整提示词与预览图；githubInspect 检查 GitHub 仓库；githubSync 把仓库资产合并进本地库',
         },
-        kind: { type: 'string', enum: [...ASSET_KINDS], description: '类别过滤：character 角色形象 / style 美学风格 / theme 配色主题' },
+        kind: { type: 'string', enum: [...ASSET_KINDS], description: '类别过滤：character 角色形象 / style 美学风格 / theme 配色主题 / animation 动画风格' },
         query: { type: 'string', description: '按名称、说明、提示词与标签检索的关键词' },
         id: { type: 'string', description: 'get 时取单条资产的 id' },
         ids: { type: 'array', items: { type: 'string' }, description: 'get 时一次取多条资产的 id' },

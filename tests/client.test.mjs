@@ -155,7 +155,7 @@ test('client locale dictionaries cover the three asset kinds', () => {
     },
   })
   for (const locale of ['zh', 'en']) {
-    for (const kind of ['character', 'style', 'theme']) {
+    for (const kind of ['character', 'style', 'theme', 'animation']) {
       assert.equal(typeof dicts.get(locale)[`kind_${kind}`], 'string')
       assert.equal(typeof dicts.get(locale)[`emptyKind_${kind}`], 'string')
     }
